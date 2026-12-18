@@ -46,7 +46,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html{background:var(--bk)}
-html,body{overflow-x:hidden}
+html,body{overflow-x:hidden;overscroll-behavior-y:none;touch-action:pan-y}
 body{background:transparent}
 body{color:var(--fog);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit;text-decoration:none}
@@ -58,29 +58,44 @@ h3{font-family:var(--mono);font-size:1rem;color:#e4e3de;margin-bottom:14px}
 .w{max-width:1160px;margin:auto;position:relative}
 .ix{font:12px var(--mono);color:var(--grime);display:block;margin-bottom:14px}
 
-header{position:fixed;inset:0 0 auto;z-index:20;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));transition:background .3s,box-shadow .3s}
-header.on,header.open{background:#070707f2;box-shadow:0 1px 0 #ffffff1a}
+header{position:fixed;inset:0 0 auto;z-index:20;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(7,9,8,.92) 0%,rgba(7,9,8,0) 100%);background-color:transparent;transition:background-color .3s,box-shadow .3s}
+header.on,header.open{background-color:#070707f2;box-shadow:0 1px 0 #ffffff1a}
 .bar{max-width:1160px;margin:auto;height:64px;display:flex;align-items:center;justify-content:space-between}
 .logo{font:700 1.05rem/1.15 var(--cond);text-transform:uppercase;color:#eee}
 .logo small{display:block;font:11px var(--mono);text-transform:none;color:var(--grime)}
-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#070707fa;padding:4px 20px 16px;font:14px var(--mono)}
-header.open nav{display:block}
-nav a{display:block;padding:12px 0;border-bottom:1px solid #ffffff14}
+.scrim{position:fixed;inset:0;z-index:1;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+header.open .scrim{opacity:1;visibility:visible;transition:opacity .4s ease}
+nav{position:fixed;z-index:2;top:calc(env(safe-area-inset-top) + 72px);right:max(12px,env(safe-area-inset-right));width:min(280px,calc(100% - 24px));padding:8px 22px;font:14px var(--mono);background:rgba(10,14,13,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);border-radius:22px;transform:translateX(110%);visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s;will-change:transform}
+header.open nav{transform:translateX(0);visibility:visible;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+nav a{display:block;padding:15px 0;border-bottom:1px solid #ffffff14;opacity:0;transform:translateX(18px);transition:opacity .3s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+nav a:last-child{border-bottom:0}
+header.open nav a{opacity:1;transform:none}
+header.open nav a:nth-child(1){transition-delay:.12s}
+header.open nav a:nth-child(2){transition-delay:.17s}
+header.open nav a:nth-child(3){transition-delay:.22s}
+header.open nav a:nth-child(4){transition-delay:.27s}
+header.open nav a:nth-child(5){transition-delay:.32s}
 
 /* Кнопки: рамка из knopka.png / knopka2.png */
-.btn,.mode{position:relative;display:inline-flex;align-items:center;justify-content:center;color:#fff;border:none;border-radius:0;box-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),filter .3s}
-.btn{min-height:58px;padding:20px 46px;font:700 .95rem/1.15 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.06em;text-align:center;background:rgba(7,9,8,.45) url('./knopka.png') center / 100% 100% no-repeat}
-.mode{background:rgba(7,9,8,.45) url('./knopka2.png') center / 100% 100% no-repeat}
-.btn:active,.mode:active{transform:scale(.95)}
-.btn:active{filter:drop-shadow(0 0 12px rgba(220,38,38,.75))}
-.row .btn{min-width:min(100%,290px)}
+.btn,.mode{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;color:#fff;border:none;border-radius:0;box-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),filter .3s ease}
+.btn::before,.mode::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:rgba(75,12,12,.58);border-radius:4px;transition:background .3s ease}
+.btn::before{inset:9px 11px}
+.mode::before{inset:6px 8px}
+.btn{min-height:58px;padding:20px 46px;font:700 .95rem/1.15 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.06em;text-align:center;background:transparent url('./knopka.png') center / 100% 100% no-repeat}
+.mode{background:transparent url('./knopka2.png') center / 100% 100% no-repeat}
 /* Бургер вместо кнопки «Меню» */
-.burger{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;border-radius:0;color:#e4e3de;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.burger{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:44px;height:44px;margin-right:-10px;position:relative;z-index:3;padding:0;background:none;border:0;border-radius:0;color:#e4e3de;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .burger span{display:block;width:24px;height:2px;background:currentColor;transition:transform .3s,opacity .3s}
 header.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 header.open .burger span:nth-child(2){opacity:0}
 header.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-@media(hover:hover){.btn:hover{filter:drop-shadow(0 0 12px rgba(220,38,38,.75))}.mode:hover{filter:drop-shadow(0 0 10px rgba(220,38,38,.6))}nav a:hover,.burger:hover{color:#fff}}
+@media(hover:hover){
+.btn:hover,.mode:hover{transform:translateY(-2px);filter:drop-shadow(0 0 14px rgba(220,38,38,.75))}
+.btn:hover::before,.mode:hover::before{background:rgba(125,18,18,.78)}
+nav a:hover,.burger:hover{color:#fff}
+}
+.btn:active,.mode:active,.sw .mode[aria-pressed="true"]:active{transform:scale(.95);filter:drop-shadow(0 0 10px rgba(255,70,70,.95)) drop-shadow(0 0 24px rgba(220,38,38,.9)) brightness(1.2)}
+.btn:active::before,.mode:active::before{background:rgba(150,22,22,.85)}
 
 /* Фиксированный фон на весь сайт (без background-attachment: fixed) */
 .bg,.bg-dimmer{position:fixed;inset:0;min-height:100vh;min-height:100lvh;pointer-events:none;z-index:-1}
@@ -104,9 +119,9 @@ h1{margin:0;font-family:'IrelandHorror',Impact,"Arial Narrow",sans-serif;font-we
 .lead .btn{width:auto;min-height:0;padding:15px 36px;font-size:13px}
 /* ПК: левый текстовый блок крупнее на ~18% */
 @media(min-width:769px){
-.burger{display:none}
-nav,header.open nav{display:flex;position:static;gap:28px;background:none;padding:0}
-nav a{border:0;padding:8px 0}
+.burger,.scrim{display:none}
+nav,header.open nav{display:flex;position:static;width:auto;gap:28px;padding:0;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;visibility:visible;transition:none;will-change:auto}
+nav a,header.open nav a{padding:8px 0;border:0;opacity:1;transform:none;transition:none}
 .copy{padding:112px 32px 0}
 .bg img{object-position:70% 50%}
 .vig{background:linear-gradient(90deg,#070908e6 0,#07090899 30%,transparent 55%)}
@@ -124,31 +139,32 @@ h1{font-size:clamp(5.2rem,9.4vw,9.4rem)}
 .game[data-m="18"]::after{opacity:1}
 .game h2,.center{text-align:center}
 .sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px;margin:0 auto 44px}
-.sw .mode{flex-direction:column;min-height:104px;padding:14px 8px;font:600 .8rem/1.2 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.14em;color:#aeb4b3;opacity:.8}
+.sw .mode{flex-direction:column;min-width:0;min-height:108px;padding:14px 4px;font:600 .68rem/1.2 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap;color:#aeb4b3;opacity:.8}
+@media(min-width:769px){.sw .mode{padding:14px 8px;font-size:.8rem;letter-spacing:.14em}}
 .sw .mode[aria-pressed="true"]{color:#fff;opacity:1;filter:drop-shadow(0 0 9px var(--halo)) drop-shadow(0 0 22px var(--halo))}
 .sw b{font:700 2.6rem/1 var(--cond)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .col{background:#0a1110e6;border:1px solid #ffffff17;border-top:2px solid var(--edge,var(--accent));border-radius:4px;padding:24px 18px;transition:border-color .6s}
-.brush{font:700 1.5rem/1.2 var(--cond);text-transform:uppercase;color:#fff;margin:0 0 18px;padding:14px 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%23b81d1d' d='M4 14L40 8 62 11 130 4 190 9 262 3 297 10 283 18 299 27 286 35 294 47 240 51 205 49 140 57 90 52 22 56 31 47 2 41 16 31 3 24z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.brush{font:700 1.5rem/1.2 var(--cond);text-transform:uppercase;color:#fff;margin:0 0 18px;padding:14px 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.5' d='M4 14L40 8 62 11 130 4 190 9 262 3 297 10 283 18 299 27 286 35 294 47 240 51 205 49 140 57 90 52 22 56 31 47 2 41 16 31 3 24z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .price{text-align:center}
 .price .i{width:64px;height:40px}
 .price strong{display:block;font:700 clamp(3.4rem,15vw,5.6rem)/1.1 var(--cond);color:#eeede8}
 .price em{display:block;font:700 2rem var(--cond);font-style:normal;color:var(--red);margin-top:18px;padding-top:14px;border-top:1px solid #ffffff1c}
 .dare{font:italic 1.25rem Georgia,serif;margin:34px 0 18px}
-.row{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin-top:24px}
+.btn2{flex-direction:column;width:100%;min-width:0;min-height:64px;padding:16px 6px;text-align:center}
+.btn2 .t1{display:block;font-size:.95rem;font-weight:700;letter-spacing:.08em;line-height:1.15}
+.btn2 .t2{display:block;margin-top:4px;font-size:clamp(.58rem,3.05vw,.78rem);font-weight:600;letter-spacing:0;line-height:1.2;white-space:nowrap}
 footer{display:flex;flex-direction:column;align-items:center;gap:14px;font:12px var(--mono);color:var(--grime);text-align:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-top:1px solid #ffffff14}
-/* Постер правил и лайтбокс */
-.poster{display:block;width:100%;max-width:900px;margin:8px auto 0;padding:0;border:0;border-radius:0;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
-.cap{max-width:900px;margin:12px auto 0;font:12px var(--mono);color:var(--grime);text-align:center}
-#lb{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#050505;color:#fff;overflow:hidden}
-#lb::backdrop{background:#000}
-.lb-scroll{position:absolute;inset:0;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
-.lb-scroll img{flex:none;display:block;width:100%;height:auto;margin:auto;cursor:zoom-in}
-.lb-scroll.z img{width:230%;max-width:none;cursor:zoom-out}
-.lb-x{position:absolute;z-index:2;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;border-radius:0;color:#fff;cursor:pointer;filter:drop-shadow(0 0 4px #000);-webkit-tap-highlight-color:transparent}
-.lb-x svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-body.lbo{overflow:hidden}
+/* Постер правил: на всю ширину экрана, края вплавлены в фон */
+.rules{padding-left:0;padding-right:0}
+.rules .w{padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+.poster{position:relative;width:100%;margin:8px 0 0}
+.poster img{display:block;width:100%;height:auto}
+.poster::before,.poster::after{content:"";position:absolute;left:0;right:0;height:60px;pointer-events:none}
+.poster::before{top:0;background:linear-gradient(180deg,#070908,rgba(7,9,8,0))}
+.poster::after{bottom:0;background:linear-gradient(0deg,#070908,rgba(7,9,8,0))}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
 .js .rv.in{opacity:1;transform:none}
 
@@ -156,7 +172,6 @@ body.lbo{overflow:hidden}
 .s{padding-block:120px}
 .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .col{padding:32px}
-.row{flex-direction:row}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 @media(max-width:859px){.mist+.mist{display:none}}
@@ -170,7 +185,7 @@ body.lbo{overflow:hidden}
 @media(min-width:860px){.game .cols{gap:28px}.game .col{padding:32px}.game .brush{font-size:1.5rem;padding:14px 18px}.price .i{width:64px;height:40px}.price em{font-size:2rem}.game .price p{font-size:1rem}}
 /* Шрифты заголовков */
 h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter-spacing:.02em;line-height:1.05;overflow-wrap:break-word}
-.game h2,#rules h2,.game .brush{font-family:'ColdNight',var(--cond);font-weight:400;font-synthesis:none}
+.game h2,#rules h2,.game .brush{font-family:'ColdNight',var(--cond);font-weight:400;font-synthesis:none;color:#b91c1c;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 /* Читаемость текста поверх фонового фото */
 .about,#contacts{text-shadow:0 1px 10px #070908,0 0 3px #070908}
 </style>
@@ -186,6 +201,7 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
       <a href="#about">О квесте</a><a href="#modes">Режимы</a><a href="#prices">Цены</a><a href="#rules">Правила</a><a href="#contacts">Контакты</a>
     </nav>
   </div>
+  <div class="scrim" id="scrim"></div>
 </header>
 
 <main id="top">
@@ -232,9 +248,8 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
   <div class="w">
     <span class="ix">Дело № 03 / памятка</span>
     <h2>Рекомендации и запреты</h2>
-    <button class="poster" id="posterOpen" type="button" aria-label="Открыть постер правил на весь экран"><img src="rules.jpg" alt="Правила и рекомендации перед игрой — Тайна Припяти" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async"></button>
-    <p class="cap">Нажмите на постер, чтобы открыть его на весь экран</p>
   </div>
+  <div class="poster"><img src="rules.jpg" alt="Правила и рекомендации перед игрой — Тайна Припяти" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async"></div>
 </section>
 
 <section class="s" id="contacts">
@@ -243,8 +258,8 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
     <h2>Соберите команду и назначьте дату</h2>
     <p>Напишите в Instagram или позвоните.</p>
     <div class="row">
-      <a class="btn" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">Instagram @quest_mozyr</a>
-      <a class="btn" href="tel:+375259044444">Позвонить: +375 (25) 904-44-44</a>
+      <a class="btn btn2" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener"><span class="t1">INSTAGRAM</span><span class="t2">@quest_mozyr</span></a>
+      <a class="btn btn2" href="tel:+375259044444"><span class="t1">ПОЗВОНИТЬ</span><span class="t2">+375 (25) 904-44-44</span></a>
     </div>
   </div>
 </section>
@@ -252,10 +267,6 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
 <footer>
   <span>Тайна Припяти · Quest Mozyr · Мозырь</span>
 </footer>
-<dialog id="lb" aria-label="Постер с правилами">
-  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt="Правила и рекомендации перед игрой — Тайна Припяти"></div>
-  <button class="lb-x" id="lbX" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-</dialog>
 
 <script>
 (()=>{
@@ -263,8 +274,8 @@ const $=s=>document.querySelector(s),hd=$('#hd'),menu=$('#menu');
 const scroll=()=>hd.classList.toggle('on',scrollY>24);
 addEventListener('scroll',scroll,{passive:true});scroll();
 
-/* Вуаль поверх фонового фото: 0 на первом экране -> 0.76 при прокрутке */
-const dim=$('#dim'),MAXD=.76,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Вуаль поверх фонового фото: 0 на первом экране -> 0.89 при прокрутке */
+const dim=$('#dim'),MAXD=.89,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let cur=0,tgt=0,raf=0;
 const tick=()=>{
   raf=0;
@@ -284,6 +295,8 @@ upd();
 const setMenu=o=>{hd.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню')};
 menu.onclick=()=>setMenu(!hd.classList.contains('open'));
 $('#nav').onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
+$('#scrim').onclick=()=>setMenu(false);
+addEventListener('resize',()=>{if(innerWidth>768)setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 const modes=document.querySelectorAll('.sw button');
@@ -292,21 +305,6 @@ modes.forEach(b=>b.onclick=()=>{
   $('#modes').dataset.m=b.dataset.m;
 });
 document.addEventListener('touchstart',()=>{},{passive:true});
-/* Лайтбокс постера: тап по картинке — приблизить / вернуть */
-const lb=$('#lb'),lbImg=$('#lbImg'),lbS=$('#lbScroll'),pImg=$('#posterOpen img');
-$('#posterOpen').onclick=()=>{
-  lbImg.src=pImg.currentSrc||pImg.src;
-  lbS.classList.remove('z');
-  document.body.classList.add('lbo');
-  lb.showModal();
-  lbS.scrollTo(0,0);
-};
-lbImg.onclick=()=>{
-  lbS.classList.toggle('z');
-  if(lbS.classList.contains('z'))lbS.scrollLeft=(lbS.scrollWidth-lbS.clientWidth)/2;
-};
-$('#lbX').onclick=()=>lb.close();
-lb.addEventListener('close',()=>document.body.classList.remove('lbo'));
 
 if('IntersectionObserver'in window){
   document.documentElement.classList.add('js');
