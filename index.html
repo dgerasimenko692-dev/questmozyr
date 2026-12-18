@@ -18,9 +18,15 @@
 </script>
 <link rel="preload" as="image" href="clown-mob.jpg" media="(max-width: 768px)">
 <link rel="preload" as="image" href="clown.jpg" media="(min-width: 769px)">
-<link rel="preload" href="./ofont_ru_Kashima.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./ofont.ru_Kashima.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-@font-face{font-family:"Kashima";src:url("./ofont_ru_Kashima.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{
+  font-family:'KashimaHorror';
+  src:url('./ofont.ru_Kashima.ttf') format('truetype');
+  font-weight:normal;
+  font-style:normal;
+  font-display:swap
+}
 :root{color-scheme:dark;--bk:#070908;--fog:#bcc2c2;--grime:#8b877f;--rust:#8a4b2a;--brown:#1d1511;--blood:#b81d1d;--red:#e02424;--paper:#b8ab92;
 --cond:Oswald,Impact,"HelveticaNeue-CondensedBlack","Roboto Condensed","Arial Narrow",sans-serif-condensed,sans-serif;
 --mono:ui-monospace,Menlo,Consolas,monospace;
@@ -66,7 +72,7 @@ nav a{display:block;padding:12px 0;border-bottom:1px solid #ffffff14}
 .mist+.mist{animation-duration:31s;animation-direction:alternate-reverse;opacity:.7}
 .vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#070908f0 0,#070908b0 30%,transparent 52%),linear-gradient(0deg,#070908 0,transparent 14%),radial-gradient(ellipse at 60% 55%,transparent 50%,#000a)}
 .copy{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;align-self:flex-start;padding:calc(84px + env(safe-area-inset-top)) 20px 36px}
-h1{margin:0;font-family:"Kashima",Impact,"Arial Narrow",sans-serif;font-weight:400;font-synthesis:none;text-transform:none;font-size:min(20vw,4.8rem);line-height:.95;letter-spacing:.02em;color:#dc2626;text-shadow:0 0 14px #b91c1c99,0 0 38px #7f1d1d99,0 3px 0 #3b0707,0 6px 16px #000}
+h1{margin:0;font-family:'KashimaHorror',sans-serif;font-weight:400;font-synthesis:none;text-transform:none;font-size:min(20vw,4.8rem);line-height:.95;letter-spacing:.02em;color:#dc2626;text-shadow:0 1px 0 #7f1d1d,0 2px 0 #5c1010,0 3px 0 #430b0b,0 4px 0 #2e0707,0 8px 14px #000,0 0 30px #b91c1c80}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sub{font:600 .95rem/1 "Avenir Next","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:14px 0 10px;color:#cfd3d2}
 @keyframes drift{from{transform:translate3d(-9%,0,0)}to{transform:translate3d(9%,-3%,0)}}
