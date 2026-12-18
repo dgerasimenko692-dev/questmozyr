@@ -6,7 +6,7 @@
 <title>Тайна Припяти — Мозырь квест с живыми актёрами | Мозырь хоррор квест</title>
 <meta name="description" content="Тайна Припяти — мозырь хоррор квест с живыми актёрами. Режимы 12+ и 18+, команда из 4 человек от 110 BYN. Бронирование в Instagram и по телефону.">
 <meta name="keywords" content="мозырь квест, мозырь хоррор квест, Тайна Припяти, Quest Mozyr">
-<meta name="theme-color" content="#070908">
+<meta name="theme-color" content="#090a0b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_BY">
 <meta property="og:title" content="Тайна Припяти — хоррор-квест в Мозыре">
@@ -38,7 +38,7 @@
   src: url('./truelies.otf') format('opentype');
   font-display: swap;
 }
-:root{color-scheme:dark;--bk:#070908;--fog:#bcc2c2;--grime:#8b877f;--rust:#8a4b2a;--brown:#1d1511;--blood:#b81d1d;--red:#e02424;--paper:#b8ab92;
+:root{color-scheme:dark;--bk:#090a0b;--fog:#c0c3c6;--g1:#141618;--g2:#1e2124;--grime:#8b877f;--rust:#8a4b2a;--brown:#1d1511;--blood:#b81d1d;--red:#e02424;--paper:#b8ab92;
 --r-ui:12px;--r-card:14px;--r-panel:16px;--r-menu:20px;
 --spring:cubic-bezier(.34,1.56,.64,1);
 --cond:Oswald,Impact,"HelveticaNeue-CondensedBlack","Roboto Condensed","Arial Narrow",sans-serif-condensed,sans-serif;
@@ -58,10 +58,9 @@ h2{font-size:clamp(2.1rem,6vw,4.4rem);margin-bottom:24px}
 h3{font-family:var(--mono);font-size:1rem;color:#e4e3de;margin-bottom:14px}
 .s{position:relative;scroll-margin-top:64px;padding:72px max(20px,env(safe-area-inset-right)) 72px max(20px,env(safe-area-inset-left));border-top:1px solid #ffffff14}
 .w{max-width:1160px;margin:auto;position:relative}
-.ix{font:12px var(--mono);color:var(--grime);display:block;margin-bottom:14px}
 
 /* Шапка */
-header{position:fixed;inset:0 0 auto;z-index:20;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(7,9,8,.92) 0%,rgba(7,9,8,0) 100%);background-color:transparent;transition:background-color .3s,box-shadow .3s}
+header{position:fixed;inset:0 0 auto;z-index:20;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(9,10,11,.92) 0%,rgba(9,10,11,0) 100%);background-color:transparent;transition:background-color .3s,box-shadow .3s}
 header.on,body.menu-open header{background-color:#070707f2;box-shadow:0 1px 0 #ffffff1a}
 .bar{max-width:1160px;margin:auto;height:64px;display:flex;align-items:center;justify-content:space-between}
 .logo{font:700 1.05rem/1.15 var(--cond);text-transform:uppercase;color:#eee}
@@ -70,7 +69,7 @@ header.on,body.menu-open header{background-color:#070707f2;box-shadow:0 1px 0 #f
 /* Выездное меню — в корне <body> */
 .scrim{position:fixed;inset:0;z-index:18;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
 body.menu-open .scrim{opacity:1;visibility:visible;transition:opacity .4s ease}
-nav{position:fixed;z-index:22;top:calc(env(safe-area-inset-top) + 72px);right:max(12px,env(safe-area-inset-right));width:min(280px,calc(100% - 24px));padding:8px 22px;font:14px var(--mono);background:rgba(10,14,13,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-menu);transform:translateX(110%);visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s;will-change:transform}
+nav{position:fixed;z-index:22;top:calc(env(safe-area-inset-top) + 72px);right:max(12px,env(safe-area-inset-right));width:min(280px,calc(100% - 24px));padding:8px 22px;font:14px var(--mono);background:rgba(20,22,24,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-menu);transform:translateX(110%);visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s;will-change:transform}
 body.menu-open nav{transform:translateX(0);visibility:visible;transition:transform .55s cubic-bezier(.22,1,.36,1)}
 nav a{display:block;padding:15px 0;border-bottom:1px solid #ffffff14;opacity:0;transform:translateX(18px);transition:opacity .3s ease,transform .45s cubic-bezier(.22,1,.36,1)}
 nav a:last-child{border-bottom:0}
@@ -82,15 +81,21 @@ body.menu-open nav a:nth-child(4){transition-delay:.27s}
 body.menu-open nav a:nth-child(5){transition-delay:.32s}
 
 /* Бургер: 3 полоски */
-.burger{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:44px;height:44px;margin-right:-6px;position:relative;z-index:23;padding:0;background:rgba(14,20,19,.6);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-ui);color:#e4e3de;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .3s var(--spring),border-color .3s}
+.burger{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:44px;height:44px;margin-right:-6px;position:relative;z-index:23;padding:0;background:rgba(20,22,24,.6);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-ui);color:#e4e3de;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .3s var(--spring),border-color .3s}
 .burger span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s,opacity .3s}
 body.menu-open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 body.menu-open .burger span:nth-child(2){opacity:0}
 body.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .burger:active{transform:scale(.94)}
 
+/* Текстовая кнопка в шапке */
+.hr{display:flex;align-items:center;gap:10px}
+.hbook{display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px;padding:0 2px;font:400 1.1rem/1 'IrelandHorror',Impact,"Arial Narrow",sans-serif;font-synthesis:none;letter-spacing:.05em;white-space:nowrap;color:#dc2626;background:none;border:0;text-shadow:0 0 14px rgba(220,38,38,.35);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .25s,transform .3s var(--spring)}
+@media(hover:hover){.hbook:hover{color:#f05252}}
+.hbook:active{transform:scale(.95);color:#f05252}
+
 /* Главные кнопки: тёмно-кровавый матовый градиент */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:18px 40px;color:#fff;text-align:center;font:700 .95rem/1.15 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.06em;background:linear-gradient(180deg,rgba(153,27,27,.88) 0%,rgba(88,12,12,.94) 100%);border:1px solid rgba(248,113,113,.35);border-radius:var(--r-ui);box-shadow:0 6px 22px -6px rgba(220,38,38,.5),0 0 18px rgba(185,28,28,.22),inset 0 1px 0 rgba(255,255,255,.08);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;transition:transform .38s var(--spring),box-shadow .3s ease,filter .3s ease}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:18px 40px;color:#fff;text-align:center;font:400 1.2rem/1.1 'IrelandHorror',Impact,"Arial Narrow",sans-serif;font-synthesis:none;text-transform:uppercase;letter-spacing:.05em;background:linear-gradient(180deg,rgba(153,27,27,.88) 0%,rgba(88,12,12,.94) 100%);border:1px solid rgba(248,113,113,.35);border-radius:var(--r-ui);box-shadow:0 6px 22px -6px rgba(220,38,38,.5),0 0 18px rgba(185,28,28,.22),inset 0 1px 0 rgba(255,255,255,.08);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;transition:transform .38s var(--spring),box-shadow .3s ease,filter .3s ease}
 @media(hover:hover){
 .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -8px rgba(239,68,68,.65),0 0 26px rgba(220,38,38,.4),inset 0 1px 0 rgba(255,255,255,.12);filter:brightness(1.08)}
 .mode:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
@@ -100,46 +105,54 @@ nav a:hover,.burger:hover{color:#fff}
 .btn:active{transform:scale(.96);box-shadow:0 2px 10px -2px rgba(220,38,38,.55),0 0 14px rgba(220,38,38,.35),inset 0 2px 6px rgba(0,0,0,.35);filter:brightness(1.05)}
 
 /* Переключатели режимов: тёмные матовые карточки */
-.mode{position:relative;display:flex;align-items:center;justify-content:center;color:#aeb4b3;background:rgba(14,20,19,.78);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-ui);box-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;transition:transform .35s var(--spring),border-color .3s ease,box-shadow .3s ease,color .3s ease}
+.mode{position:relative;display:flex;align-items:center;justify-content:center;color:#aeb4b3;background:rgba(20,22,24,.8);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-ui);box-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;transition:transform .35s var(--spring),border-color .3s ease,box-shadow .3s ease,color .3s ease}
 .mode:active{transform:scale(.96)}
 
 /* Фиксированный фон на весь сайт (без background-attachment: fixed) */
 .bg,.bg-dimmer{position:fixed;inset:0;min-height:100vh;min-height:100lvh;pointer-events:none;z-index:-1}
-.bg{overflow:hidden;background:var(--noise),radial-gradient(ellipse at 65% 40%,#1a3b38 0,#0f2422 45%,#070707 80%)}
+.bg{overflow:hidden;background:var(--noise),radial-gradient(ellipse at 65% 40%,#2a2d30 0,#141618 45%,#090a0b 80%)}
 .bg picture{display:contents}
-.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.bg-dimmer{background:#070908;opacity:0;will-change:opacity}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:grayscale(100%) contrast(115%)}
+.bg-dimmer{background:#090a0b;opacity:0;will-change:opacity}
 
 .hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:flex-start;overflow:hidden}
-.mist{position:absolute;inset:30% -40% 0;pointer-events:none;background:radial-gradient(ellipse 35% 30% at 30% 65%,#5f948a38,transparent 70%),radial-gradient(ellipse 30% 25% at 72% 80%,#4d807640,transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+.mist{position:absolute;inset:30% -40% 0;pointer-events:none;background:radial-gradient(ellipse 35% 30% at 30% 65%,rgba(150,156,162,.16),transparent 70%),radial-gradient(ellipse 30% 25% at 72% 80%,rgba(120,126,132,.2),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
 .mist+.mist{animation-duration:31s;animation-direction:alternate-reverse;opacity:.7}
-.vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#070908e6 0,#070908a0 24%,transparent 46%);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#090a0be6 0,#090a0ba0 24%,transparent 46%);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
 .copy{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;align-self:flex-start;padding:calc(78px + env(safe-area-inset-top)) 20px 36px}
-h1{margin:0;font-family:'IrelandHorror',Impact,"Arial Narrow",sans-serif;font-weight:400;font-synthesis:none;text-transform:none;font-size:clamp(34px,9.6vw,40px);line-height:.95;letter-spacing:.02em;color:#dc2626;text-shadow:0 1px 0 #7f1d1d,0 2px 0 #5c1010,0 3px 0 #430b0b,0 4px 0 #2e0707,0 8px 14px #000,0 0 30px #b91c1c80}
+h1{margin:0;font-family:'IrelandHorror',Impact,"Arial Narrow",sans-serif;font-weight:400;font-synthesis:none;text-transform:none;font-size:clamp(40px,11.3vw,47px);line-height:.95;letter-spacing:.02em;color:#dc2626;text-shadow:0 1px 0 #7f1d1d,0 2px 0 #5c1010,0 3px 0 #430b0b,0 4px 0 #2e0707,0 8px 14px #000,0 0 30px #b91c1c80}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sub{font:600 11.5px/1 "Avenir Next","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:8px 0 6px;color:#cfd3d2}
 @keyframes drift{from{transform:translate3d(-9%,0,0)}to{transform:translate3d(9%,-3%,0)}}
 .stub{padding:44px 20px;text-align:center;font:italic 1.1rem/1.4 Georgia,serif;color:var(--grime);border:1px dashed #ffffff33;border-radius:var(--r-card)}
 
 .slogan{font:300 14.5px/1.4 "Avenir Next","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;color:#e4e3de;max-width:26ch;margin-bottom:14px}
-.lead .btn{width:auto;min-height:0;padding:15px 36px;font-size:13px}
+.lead .btn{width:auto;min-height:0;padding:15px 36px;font-size:1.25rem}
 /* ПК: левый текстовый блок крупнее на ~18% */
 @media(min-width:769px){
 .burger,.scrim{display:none}
-nav,body.menu-open nav{display:flex;align-items:center;top:env(safe-area-inset-top);height:64px;right:max(16px,calc((100vw - 1160px) / 2),env(safe-area-inset-right));width:auto;gap:28px;padding:0;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;visibility:visible;transition:none;will-change:auto}
+:root{--bw:10.5rem}
+.hbook{width:var(--bw);font-size:1.3rem}
+nav,body.menu-open nav{display:flex;align-items:center;top:env(safe-area-inset-top);height:64px;right:calc(max(16px,(100vw - 1160px) / 2,env(safe-area-inset-right)) + var(--bw) + 28px);width:auto;gap:28px;padding:0;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;visibility:visible;transition:none;will-change:auto}
 nav a,body.menu-open nav a{padding:8px 0;border:0;opacity:1;transform:none;transition:none}
 .copy{padding:112px 32px 0}
 .bg img{object-position:70% 50%}
-.vig{background:linear-gradient(90deg,#070908e6 0,#07090899 30%,transparent 55%)}
+.vig{background:linear-gradient(90deg,#090a0be6 0,#090a0b99 30%,transparent 55%)}
 h1{font-size:clamp(5.2rem,9.4vw,9.4rem)}
 .sub{font-size:1.12rem;margin:17px 0 12px}
 .slogan{font-size:1.3rem;margin-bottom:26px}
 .lead{max-width:min(50vw,640px)}
-.lead .btn{min-height:0;padding:20px 50px;font-size:1.15rem}
+.lead .btn{min-height:0;padding:20px 50px;font-size:1.6rem}
 }
-.game{--edge:#3f7d74;--halo:#46a88f;overflow:hidden}
+@media(max-width:768px){
+.copy{padding-top:calc(env(safe-area-inset-top) + 22vh);padding-top:calc(env(safe-area-inset-top) + 22svh);text-align:center}
+.lead{display:flex;flex-direction:column;align-items:center}
+.sub{text-indent:.3em}
+.slogan{margin-inline:auto}
+}
+.game{--edge:#6f757b;--halo:#9aa0a6;overflow:hidden}
 .game[data-m="18"]{--edge:#e02424;--halo:#e02424}
-.game::before,.game::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .7s;background:radial-gradient(ellipse 80% 45% at 50% 12%,#1a5a50a0,transparent 70%)}
+.game::before,.game::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .7s;background:radial-gradient(ellipse 80% 45% at 50% 12%,rgba(110,116,122,.4),transparent 70%)}
 .game::after{background:radial-gradient(ellipse 80% 45% at 50% 12%,#b81d1d80,transparent 70%);opacity:0}
 .game[data-m="18"]::before{opacity:0}
 .game[data-m="18"]::after{opacity:1}
@@ -150,7 +163,7 @@ h1{font-size:clamp(5.2rem,9.4vw,9.4rem)}
 .sw .mode[aria-pressed="true"]{color:#fff;border-color:rgba(220,38,38,.9);box-shadow:0 0 0 1px rgba(220,38,38,.28),0 0 24px rgba(185,28,28,.42),inset 0 0 22px rgba(153,27,27,.18)}
 .sw b{font:700 2.6rem/1 var(--cond)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.col{background:#0a1110e6;border:1px solid #ffffff17;border-top:2px solid var(--edge,var(--accent));border-radius:var(--r-card);padding:24px 18px;transition:border-color .6s}
+.col{background:#141618e6;border:1px solid #ffffff17;border-top:2px solid var(--edge,var(--accent));border-radius:var(--r-card);padding:24px 18px;transition:border-color .6s}
 .brush{font:700 1.5rem/1.2 var(--cond);text-transform:uppercase;color:#fff;margin:0 0 18px;padding:14px 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.5' d='M4 14L40 8 62 11 130 4 190 9 262 3 297 10 283 18 299 27 286 35 294 47 240 51 205 49 140 57 90 52 22 56 31 47 2 41 16 31 3 24z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .price{text-align:center}
@@ -160,7 +173,7 @@ h1{font-size:clamp(5.2rem,9.4vw,9.4rem)}
 .dare{font:italic 1.25rem Georgia,serif;margin:34px 0 18px}
 
 /* Мини-калькулятор */
-.calc{position:relative;max-width:640px;margin:14px auto 0;padding:14px;text-align:left;background:rgba(14,20,19,.78);border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--edge);border-radius:var(--r-panel);transition:border-color .6s}
+.calc{position:relative;max-width:640px;margin:14px auto 0;padding:14px;text-align:left;background:rgba(20,22,24,.8);border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--edge);border-radius:var(--r-panel);transition:border-color .6s}
 .calc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;font:12px/1.2 var(--mono);color:var(--grime)}
 .calc-m{color:#d6d9d8;text-align:right}
 .calc-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -176,7 +189,7 @@ h1{font-size:clamp(5.2rem,9.4vw,9.4rem)}
 .calc-sum strong{display:inline-block;font:700 clamp(2.4rem,11vw,3.1rem)/1 var(--cond);color:#f1f0ea;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(185,28,28,.45)}
 .calc-sum strong.pop{animation:pop .35s var(--spring)}
 @keyframes pop{from{transform:scale(.88)}to{transform:none}}
-.calc .btn{width:100%;min-height:50px;padding:12px 16px;font-size:.85rem;letter-spacing:.04em}
+.calc .btn{width:100%;min-height:50px;padding:12px 16px;font-size:1.1rem;letter-spacing:.04em}
 @media(min-width:560px){
 .calc{padding:16px 18px}
 .calc-bot{flex-direction:row;align-items:center;justify-content:space-between;gap:18px}
@@ -191,9 +204,9 @@ h1{font-size:clamp(5.2rem,9.4vw,9.4rem)}
 .tip ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
 .tip li{position:relative;padding-left:18px;color:#d8dbda}
 .tip li::before{content:"";position:absolute;left:0;top:.05em;width:12px;height:12px;background:no-repeat center/contain}
-.tip-do{background:rgba(24,22,9,.8);border-color:rgba(184,162,58,.34);border-top:2px solid #a8932f}
-.tip-do h3{color:#c4ad45}
-.tip-do li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23c4ad45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3'/%3E%3C/svg%3E")}
+.tip-do{background:rgba(30,33,36,.82);border-color:rgba(201,162,74,.34);border-top:2px solid #b08a35}
+.tip-do h3{color:#c9a24a}
+.tip-do li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23c9a24a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3'/%3E%3C/svg%3E")}
 .tip-dont{background:rgba(30,8,8,.8);border-color:rgba(220,38,38,.34);border-top:2px solid #b91c1c}
 .tip-dont h3{color:#ef4444}
 .tip-dont li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ef4444' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M3 3l6 6M9 3l-6 6'/%3E%3C/svg%3E")}
@@ -235,7 +248,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:14px;font:12px 
 h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter-spacing:.02em;line-height:1.05;overflow-wrap:break-word}
 .game h2,#rules h2,.game .brush{font-family:'ColdNight',var(--cond);font-weight:400;font-synthesis:none;color:#991b1b;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 /* Читаемость текста поверх фонового фото */
-.about,#contacts{text-shadow:0 1px 10px #070908,0 0 3px #070908}
+.about,#contacts{text-shadow:0 1px 10px #090a0b,0 0 3px #090a0b}
 </style>
 </head>
 <body>
@@ -244,7 +257,10 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
 <header id="hd">
   <div class="bar">
     <a class="logo" href="#top">Тайна Припяти<small>Quest Mozyr</small></a>
-    <button class="burger" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    <div class="hr">
+      <a class="hbook" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">ЗАБРОНИРОВАТЬ</a>
+      <button class="burger" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 <div class="scrim" id="scrim"></div>
@@ -267,7 +283,6 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
 
 <section class="s about" id="about">
   <div class="w rv">
-    <span class="ix">Дело № 01 / что ждёт участников</span>
     <p class="stub">Тут будет ваш текст</p>
   </div>
 </section>
@@ -278,7 +293,6 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
 
 <section class="s game" id="modes" data-m="12">
   <div class="w">
-    <span class="ix center">Дело № 02 / допуск и смета</span>
     <h2>2 режима игры</h2>
     <div class="sw" role="group" aria-label="Режим игры">
       <button type="button" class="mode" aria-pressed="true" data-m="12"><b>12+</b>ОБЫЧНЫЙ</button>
@@ -319,7 +333,6 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
 
 <section class="s rules" id="rules">
   <div class="w">
-    <span class="ix">Дело № 03 / памятка</span>
     <h2>Рекомендации и запреты</h2>
     <div class="tips">
       <div class="tip tip-do">
@@ -353,9 +366,7 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
 
 <section class="s" id="contacts">
   <div class="w">
-    <span class="ix">Дело № 04 / связь</span>
     <h2>Соберите команду и назначьте дату</h2>
-    <p>Напишите в Instagram или позвоните.</p>
     <div class="links">
       <div class="lk"><small>Instagram</small><a class="tl" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">@quest_mozyr</a></div>
       <div class="lk"><small>Телефон</small><a class="tl" href="tel:+375259044444">+375 (25) 904-44-44</a></div>
