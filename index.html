@@ -18,14 +18,25 @@
 </script>
 <link rel="preload" as="image" href="clown-mob.jpg" media="(max-width: 768px)">
 <link rel="preload" as="image" href="clown.jpg" media="(min-width: 769px)">
-<link rel="preload" href="./ofont.ru_Kashima.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./Ireland.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-@font-face{
-  font-family:'KashimaHorror';
-  src:url('./ofont.ru_Kashima.ttf') format('truetype');
-  font-weight:normal;
-  font-style:normal;
-  font-display:swap
+/* Локальные шрифты из корня репозитория */
+@font-face {
+  font-family: 'IrelandHorror';
+  src: url('./Ireland.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ColdNight';
+  src: url('./coldnight.otf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TrueLies';
+  src: url('./truelies.otf') format('opentype');
+  font-display: swap;
 }
 :root{color-scheme:dark;--bk:#070908;--fog:#bcc2c2;--grime:#8b877f;--rust:#8a4b2a;--brown:#1d1511;--blood:#b81d1d;--red:#e02424;--paper:#b8ab92;
 --cond:Oswald,Impact,"HelveticaNeue-CondensedBlack","Roboto Condensed","Arial Narrow",sans-serif-condensed,sans-serif;
@@ -34,7 +45,9 @@
 --rough:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.45' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 0 0 0 -2.7'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23r)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{overflow-x:hidden;background:var(--bk)}
+html{background:var(--bk)}
+html,body{overflow-x:hidden}
+body{background:transparent}
 body{color:var(--fog);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid #e2333d;outline-offset:3px}
@@ -54,44 +67,66 @@ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#070707fa;
 header.open nav{display:block}
 nav a{display:block;padding:12px 0;border-bottom:1px solid #ffffff14}
 
-.glass{--glow:#3f8a7e70;position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 26px;color:#fff;font:600 1rem/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;background:linear-gradient(145deg,#ffffff38,#ffffff0d 38%,#ffffff05 62%,#ffffff26),#0f242266;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.22);border-radius:16px;box-shadow:inset 0 1px .5px rgba(255,255,255,.48),inset 0 -1px 1px #ffffff1f,0 8px 34px var(--glow);transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
-.glass::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-22deg)}
-.glass:active{transform:scale(.95)}
-.glass.go::before{animation:sweep .75s ease-out}
-.main{--glow:#e02424a6;background-color:#b81d1d8c}
-@keyframes sweep{from{left:-70%}to{left:130%}}
-@media(hover:hover){.glass:hover::before{animation:sweep .75s ease-out}.glass:hover{box-shadow:inset 0 1px .5px rgba(255,255,255,.6),inset 0 -1px 1px #ffffff30,0 8px 44px var(--glow)}nav a:hover{color:#fff}}
+/* Кнопки: рамка из knopka.png / knopka2.png */
+.btn,.mode{position:relative;display:inline-flex;align-items:center;justify-content:center;color:#fff;border:none;border-radius:0;box-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),filter .3s}
+.btn{min-height:58px;padding:20px 46px;font:700 .95rem/1.15 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.06em;text-align:center;background:rgba(7,9,8,.45) url('./knopka.png') center / 100% 100% no-repeat}
+.mode{background:rgba(7,9,8,.45) url('./knopka2.png') center / 100% 100% no-repeat}
+.btn:active,.mode:active{transform:scale(.95)}
+.btn:active{filter:drop-shadow(0 0 12px rgba(220,38,38,.75))}
+.row .btn{min-width:min(100%,290px)}
+/* Бургер вместо кнопки «Меню» */
+.burger{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;border-radius:0;color:#e4e3de;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.burger span{display:block;width:24px;height:2px;background:currentColor;transition:transform .3s,opacity .3s}
+header.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+header.open .burger span:nth-child(2){opacity:0}
+header.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(hover:hover){.btn:hover{filter:drop-shadow(0 0 12px rgba(220,38,38,.75))}.mode:hover{filter:drop-shadow(0 0 10px rgba(220,38,38,.6))}nav a:hover,.burger:hover{color:#fff}}
 
-.ph{position:absolute;inset:0;overflow:hidden;background:var(--noise),radial-gradient(ellipse at 65% 40%,#1a3b38 0,#0f2422 45%,#070707 80%)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+/* Фиксированный фон на весь сайт (без background-attachment: fixed) */
+.bg,.bg-dimmer{position:fixed;inset:0;min-height:100vh;min-height:100lvh;pointer-events:none;z-index:-1}
+.bg{overflow:hidden;background:var(--noise),radial-gradient(ellipse at 65% 40%,#1a3b38 0,#0f2422 45%,#070707 80%)}
+.bg picture{display:contents}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.bg-dimmer{background:#070908;opacity:0;will-change:opacity}
 
 .hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:flex-start;overflow:hidden}
-.ph picture{display:contents}
-#heroImg{object-position:50% 70%}
 .mist{position:absolute;inset:30% -40% 0;pointer-events:none;background:radial-gradient(ellipse 35% 30% at 30% 65%,#5f948a38,transparent 70%),radial-gradient(ellipse 30% 25% at 72% 80%,#4d807640,transparent 70%);animation:drift 22s ease-in-out infinite alternate}
 .mist+.mist{animation-duration:31s;animation-direction:alternate-reverse;opacity:.7}
-.vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#070908f0 0,#070908b0 30%,transparent 52%),linear-gradient(0deg,#070908 0,transparent 14%),radial-gradient(ellipse at 60% 55%,transparent 50%,#000a)}
-.copy{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;align-self:flex-start;padding:calc(84px + env(safe-area-inset-top)) 20px 36px}
-h1{margin:0;font-family:'KashimaHorror',sans-serif;font-weight:400;font-synthesis:none;text-transform:none;font-size:min(20vw,4.8rem);line-height:.95;letter-spacing:.02em;color:#dc2626;text-shadow:0 1px 0 #7f1d1d,0 2px 0 #5c1010,0 3px 0 #430b0b,0 4px 0 #2e0707,0 8px 14px #000,0 0 30px #b91c1c80}
+.vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#070908e6 0,#070908a0 24%,transparent 46%);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.copy{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;align-self:flex-start;padding:calc(78px + env(safe-area-inset-top)) 20px 36px}
+h1{margin:0;font-family:'IrelandHorror',Impact,"Arial Narrow",sans-serif;font-weight:400;font-synthesis:none;text-transform:none;font-size:clamp(34px,9.6vw,40px);line-height:.95;letter-spacing:.02em;color:#dc2626;text-shadow:0 1px 0 #7f1d1d,0 2px 0 #5c1010,0 3px 0 #430b0b,0 4px 0 #2e0707,0 8px 14px #000,0 0 30px #b91c1c80}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.sub{font:600 .95rem/1 "Avenir Next","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:14px 0 10px;color:#cfd3d2}
+.sub{font:600 11.5px/1 "Avenir Next","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:8px 0 6px;color:#cfd3d2}
 @keyframes drift{from{transform:translate3d(-9%,0,0)}to{transform:translate3d(9%,-3%,0)}}
-.about{background:linear-gradient(180deg,#070908,#0f2422 55%,#070908)}
-.about .big{font:clamp(1.7rem,4.6vw,3.4rem)/1.15 var(--cond);color:#e4e3de;max-width:18ch}
-.about p+p{margin-top:28px;max-width:42ch;padding-left:18px;border-left:2px solid var(--blood)}
+.stub{padding:44px 20px;text-align:center;font:italic 1.1rem/1.4 Georgia,serif;color:var(--grime);border:1px dashed #ffffff33}
 
-.slogan{font:300 1.1rem/1.45 "Avenir Next","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;color:#e4e3de;max-width:28ch;margin-bottom:22px}
-.game{--edge:#3f7d74;overflow:hidden}
-.game[data-m="18"]{--edge:#e02424}
+.slogan{font:300 14.5px/1.4 "Avenir Next","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;color:#e4e3de;max-width:26ch;margin-bottom:14px}
+.lead .btn{width:auto;min-height:0;padding:15px 36px;font-size:13px}
+/* ПК: левый текстовый блок крупнее на ~18% */
+@media(min-width:769px){
+.burger{display:none}
+nav,header.open nav{display:flex;position:static;gap:28px;background:none;padding:0}
+nav a{border:0;padding:8px 0}
+.copy{padding:112px 32px 0}
+.bg img{object-position:70% 50%}
+.vig{background:linear-gradient(90deg,#070908e6 0,#07090899 30%,transparent 55%)}
+h1{font-size:clamp(5.2rem,9.4vw,9.4rem)}
+.sub{font-size:1.12rem;margin:17px 0 12px}
+.slogan{font-size:1.3rem;margin-bottom:26px}
+.lead{max-width:min(50vw,640px)}
+.lead .btn{min-height:0;padding:20px 50px;font-size:1.15rem}
+}
+.game{--edge:#3f7d74;--halo:#46a88f;overflow:hidden}
+.game[data-m="18"]{--edge:#e02424;--halo:#e02424}
 .game::before,.game::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .7s;background:radial-gradient(ellipse 80% 45% at 50% 12%,#1a5a50a0,transparent 70%)}
 .game::after{background:radial-gradient(ellipse 80% 45% at 50% 12%,#b81d1d80,transparent 70%);opacity:0}
 .game[data-m="18"]::before{opacity:0}
 .game[data-m="18"]::after{opacity:1}
 .game h2,.center{text-align:center}
 .sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px;margin:0 auto 44px}
-.sw .glass{flex-direction:column;min-height:104px;padding:12px 6px}
+.sw .mode{flex-direction:column;min-height:104px;padding:14px 8px;font:600 .8rem/1.2 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.14em;color:#aeb4b3;opacity:.8}
+.sw .mode[aria-pressed="true"]{color:#fff;opacity:1;filter:drop-shadow(0 0 9px var(--halo)) drop-shadow(0 0 22px var(--halo))}
 .sw b{font:700 2.6rem/1 var(--cond)}
-.sw [aria-pressed="true"]{--glow:color-mix(in srgb,var(--edge) 80%,transparent);background-color:color-mix(in srgb,var(--edge) 40%,#0b1110);border-color:#ffffff40}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .col{background:#0a1110e6;border:1px solid #ffffff17;border-top:2px solid var(--edge,var(--accent));border-radius:4px;padding:24px 18px;transition:border-color .6s}
 .brush{font:700 1.5rem/1.2 var(--cond);text-transform:uppercase;color:#fff;margin:0 0 18px;padding:14px 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%23b81d1d' d='M4 14L40 8 62 11 130 4 190 9 262 3 297 10 283 18 299 27 286 35 294 47 240 51 205 49 140 57 90 52 22 56 31 47 2 41 16 31 3 24z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
@@ -101,61 +136,30 @@ h1{margin:0;font-family:'KashimaHorror',sans-serif;font-weight:400;font-synthesi
 .price strong{display:block;font:700 clamp(3.4rem,15vw,5.6rem)/1.1 var(--cond);color:#eeede8}
 .price em{display:block;font:700 2rem var(--cond);font-style:normal;color:var(--red);margin-top:18px;padding-top:14px;border-top:1px solid #ffffff1c}
 .dare{font:italic 1.25rem Georgia,serif;margin:34px 0 18px}
-#rules{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;margin-top:8px}
-.pair::after{content:"";position:absolute;left:50%;top:2%;bottom:2%;width:1px;background:linear-gradient(transparent,#ffffff55 15%,#ffffff55 85%,transparent)}
-.sheet{display:flex;flex-direction:column;min-width:0;padding:14px 8px 16px}
-.sheet.ok{background:var(--noise),var(--noise),#171a14;border-top:3px solid #a89456;color:#d8d3c0;margin-right:5px}
-.sheet.no{background:var(--noise),#b7b6b0;border-top:3px solid #b81d1d;color:#191919;margin-left:5px}
-.sheet h3{font:700 1rem/1.15 var(--cond);text-transform:uppercase;margin:0 0 8px;overflow-wrap:anywhere}
-.ok h3{color:#c9a85a}.no h3{color:#a31616}
-.sheet ul{list-style:none;flex:1}
-.sheet li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"m . i" "t t t";align-items:center;gap:4px;padding:8px 0;border-top:1px solid #ffffff22;font-size:12.5px;line-height:1.38;hyphens:auto;overflow-wrap:anywhere}
-.no li{border-color:#0000002e}
-.mk,.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.mk{grid-area:m;width:20px;height:20px}.tx{grid-area:t}.sheet li>.ic,.rc{grid-area:i;justify-self:end}
-.ic{width:22px;height:22px}
-.ok .mk,.ok .ic{color:#c9a85a}
-.no .mk{color:#b81d1d;stroke-width:2.6}
-.rc{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b81d1d}
-.rc .ic{width:16px;height:16px;stroke:#fff}
-.ban{margin-top:10px;padding:10px 6px;text-align:center;font:700 .95rem/1.2 var(--cond);text-transform:uppercase;background:#a8872f;color:#1a1405;clip-path:polygon(0 0,100% 6%,98% 100%,2% 94%)}
-.stp{margin-top:10px;padding:8px 4px;text-align:center;font:700 .95rem/1.2 var(--cond);text-transform:uppercase;color:#b81d1d;border:3px double currentColor;transform:rotate(-2deg)}
-.stp small{display:block;margin-top:6px;font:11px var(--mono);letter-spacing:.14em}
-@media(min-width:860px){#rules{padding-inline:max(20px,env(safe-area-inset-left))}.sheet{padding:28px 26px}.sheet.ok{margin-right:14px}.sheet.no{margin-left:14px}.sheet h3{font-size:1.5rem}.sheet li{grid-template-areas:"m t i";gap:14px;padding:14px 0;font-size:15px}.ban,.stp{font-size:1.3rem}}
-.faq details{border-bottom:1px solid #ffffff1c;max-width:760px}
-.faq summary{cursor:pointer;padding:16px 4px;color:#e4e3de;font-weight:600}
-.faq summary:focus-visible{outline:2px solid var(--red)}
-.faq details p{padding:0 4px 18px;max-width:62ch}
-.reply{margin-top:14px;font:14px var(--mono);color:#7fb5aa}
-.row{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.row{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}
 footer{display:flex;flex-direction:column;align-items:center;gap:14px;font:12px var(--mono);color:var(--grime);text-align:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-top:1px solid #ffffff14}
-dialog{margin:auto;width:min(92vw,560px);max-height:85vh;overflow:auto;padding:24px 20px;background:#0c1312;color:var(--fog);border:1px solid #ffffff2e;border-radius:14px}
-dialog::backdrop{background:#000c}
-dialog p{margin-bottom:14px}
+/* Постер правил и лайтбокс */
+.poster{display:block;width:100%;max-width:900px;margin:8px auto 0;padding:0;border:0;border-radius:0;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.cap{max-width:900px;margin:12px auto 0;font:12px var(--mono);color:var(--grime);text-align:center}
+#lb{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#050505;color:#fff;overflow:hidden}
+#lb::backdrop{background:#000}
+.lb-scroll{position:absolute;inset:0;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+.lb-scroll img{flex:none;display:block;width:100%;height:auto;margin:auto;cursor:zoom-in}
+.lb-scroll.z img{width:230%;max-width:none;cursor:zoom-out}
+.lb-x{position:absolute;z-index:2;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;border-radius:0;color:#fff;cursor:pointer;filter:drop-shadow(0 0 4px #000);-webkit-tap-highlight-color:transparent}
+.lb-x svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body.lbo{overflow:hidden}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
 .js .rv.in{opacity:1;transform:none}
 
 @media(min-width:860px){
 .s{padding-block:120px}
-#menu{display:none}
-nav{display:flex;position:static;gap:28px;background:none;padding:0}
-nav a{border:0;padding:8px 0}
-.hero{align-items:flex-start}
-.copy{align-self:flex-start;padding:112px 32px 0}
-#heroImg{object-position:70% 50%}
-.vig{background:linear-gradient(90deg,#070908e6 0,#07090899 30%,transparent 55%),linear-gradient(0deg,var(--bk),transparent 25%)}
-h1{font-size:clamp(4.4rem,8vw,8rem)}
-.lead{max-width:min(46vw,560px)}
-.about .w{display:grid;grid-template-columns:1.5fr 1fr;gap:0 60px;align-items:end}
-.about .head{grid-column:1/-1}
 .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .col{padding:32px}
 .row{flex-direction:row}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 @media(max-width:859px){.mist+.mist{display:none}}
-.game{background:var(--noise),radial-gradient(ellipse at 50% 0,#0f2422,#070908 70%)}
 .game .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .game .col{padding:16px 8px}
 .game .brush{font-size:1.05rem;padding:10px 6px}
@@ -164,60 +168,48 @@ h1{font-size:clamp(4.4rem,8vw,8rem)}
 .price em{font-size:1.5rem}
 .game .price p{font-size:.8rem;line-height:1.35}
 @media(min-width:860px){.game .cols{gap:28px}.game .col{padding:32px}.game .brush{font-size:1.5rem;padding:14px 18px}.price .i{width:64px;height:40px}.price em{font-size:2rem}.game .price p{font-size:1rem}}
+/* Шрифты заголовков */
+h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter-spacing:.02em;line-height:1.05;overflow-wrap:break-word}
+.game h2,#rules h2,.game .brush{font-family:'ColdNight',var(--cond);font-weight:400;font-synthesis:none}
+/* Читаемость текста поверх фонового фото */
+.about,#contacts{text-shadow:0 1px 10px #070908,0 0 3px #070908}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><picture><source media="(max-width: 768px)" srcset="clown-mob.jpg"><img id="bgImg" src="clown.jpg" alt="" fetchpriority="high" decoding="async" onerror="this.style.display='none'"></picture></div>
+<div class="bg-dimmer" id="dim" aria-hidden="true"></div>
 <header id="hd">
   <div class="bar">
     <a class="logo" href="#top">Тайна Припяти<small>Quest Mozyr</small></a>
-    <button class="glass" id="menu" aria-expanded="false" aria-controls="nav">Меню</button>
+    <button class="burger" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
     <nav id="nav" aria-label="Разделы">
-      <a href="#about">О квесте</a><a href="#modes">Режимы</a><a href="#prices">Цены</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+      <a href="#about">О квесте</a><a href="#modes">Режимы</a><a href="#prices">Цены</a><a href="#rules">Правила</a><a href="#contacts">Контакты</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
 <section class="hero">
-  <div class="ph" data-file="clown.jpg"><picture><source media="(max-width: 768px)" srcset="clown-mob.jpg"><img id="heroImg" src="clown.jpg" alt="Силуэт клоуна в тумане" fetchpriority="high" decoding="async" onerror="this.parentNode.remove()"></picture></div>
   <div class="mist"></div><div class="mist"></div><div class="vig"></div>
   <div class="copy">
     <div class="lead">
     <h1>ТАЙНА<br>ПРИПЯТИ</h1>
     <p class="sub">Quest Mozyr</p>
     <p class="slogan">«Квест, от которого бегут даже смелые...»</p>
-    <a class="glass main" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">ЗАБРОНИРОВАТЬ</a>
+    <a class="btn" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">ЗАБРОНИРОВАТЬ</a>
     </div>
   </div>
 </section>
 
 <section class="s about" id="about">
   <div class="w rv">
-    <div class="head"><span class="ix">Дело № 01 / что ждёт участников</span><h2>Страх, который дышит рядом</h2></div>
-    <p class="big">Не экран и не запись. С вами в одном пространстве живые актёры.</p>
-    <p>Это хоррор-перформанс: всё происходит здесь, вокруг вас и вашей команды. Отсидеться в роли зрителя не получится.</p>
+    <span class="ix">Дело № 01 / что ждёт участников</span>
+    <p class="stub">Тут будет ваш текст</p>
   </div>
 </section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="four" viewBox="0 0 48 30"><circle cx="7" cy="10" r="4"/><circle cx="18" cy="7" r="4"/><circle cx="30" cy="7" r="4"/><circle cx="41" cy="10" r="4"/><path d="M1 27c0-13 12-13 12 0M12 25c0-15 12-15 12 0M24 25c0-15 12-15 12 0M35 27c0-13 12-13 12 0"/></symbol>
-<symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3L2 7l2 5 3-1v10h10V11l3 1 2-5-6-4c-1 3-7 3-8 0z"/></symbol>
-<symbol id="team" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-8 12-8 12 0M15 14c4-1 7 1 7 6"/></symbol>
-<symbol id="door" viewBox="0 0 24 24"><path d="M5 21V3h14v18M3 21h18M15 12h.1"/></symbol>
-<symbol id="shoe" viewBox="0 0 24 24"><path d="M3 8h6l3 5 7 2c2 .6 2 2 2 4H3zM3 16h18"/></symbol>
-<symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M9 5h6l-3 4z"/></symbol>
-<symbol id="glassx" viewBox="0 0 24 24"><path d="M7 3h10l-1 6c-1 5-7 5-8 0zM12 13v8M8 21h8M3 3l18 18"/></symbol>
-<symbol id="food" viewBox="0 0 24 24"><path d="M12 8c6-4 10 2 7 8-3 7-5 4-7 4s-4 3-7-4c-3-6 1-12 7-8zM12 8c0-3 1-4 3-5"/></symbol>
-<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-width="2.6"/></symbol>
-<symbol id="chk" viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM7.5 12.5l3 3 6-6.5"/></symbol>
-<symbol id="one" viewBox="0 0 24 24"><path d="M12 3a4 4 0 110 8 4 4 0 010-8zM5 21c0-9 14-9 14 0"/></symbol>
-<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
-<symbol id="hand" viewBox="0 0 24 24"><path d="M7 12V6.5a1.5 1.5 0 013 0V11M10 10V4.5a1.5 1.5 0 013 0V11M13 10V5.5a1.5 1.5 0 013 0V12M16 9.5a1.5 1.5 0 013 0V15c0 4-3 7-7 7-3 0-5-2-6.5-4.5L3.5 14a1.5 1.5 0 012.5-1.5L7 14"/></symbol>
-<symbol id="run" viewBox="0 0 24 24"><path d="M15 3.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM9 21l3-6 3 2 1 4M12 15l-1-5 4-2 3 3M10 10l-3 2"/></symbol>
-<symbol id="preg" viewBox="0 0 24 24"><path d="M10 3a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM10 9c-2 3-2 6 0 9v3M10 11c5 0 7 3 5 6-1 2-3 1-5 1"/></symbol>
-<symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l2-6 4 12 2-6h7"/></symbol>
-<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></symbol>
-<symbol id="plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 01-12 0zM12 18v4"/></symbol>
 </svg>
 
 <section class="s game" id="modes" data-m="12">
@@ -225,14 +217,14 @@ h1{font-size:clamp(4.4rem,8vw,8rem)}
     <span class="ix center">Дело № 02 / допуск и смета</span>
     <h2>2 режима игры</h2>
     <div class="sw" role="group" aria-label="Режим игры">
-      <button class="glass" aria-pressed="true" data-m="12"><b>12+</b>ОБЫЧНЫЙ</button>
-      <button class="glass" aria-pressed="false" data-m="18"><b>18+</b>ХАРД</button>
+      <button type="button" class="mode" aria-pressed="true" data-m="12"><b>12+</b>ОБЫЧНЫЙ</button>
+      <button type="button" class="mode" aria-pressed="false" data-m="18"><b>18+</b>ХАРД</button>
     </div>
     <div class="cols" id="prices" style="scroll-margin-top:80px">
       <div class="col price"><h3 class="brush">Будние дни</h3><svg class="i" viewBox="0 0 48 30" style="stroke-width:1.4" aria-hidden="true"><use href="#four"/></svg><strong>110 BYN</strong><p>за команду из 4 человек</p><em>+10 BYN</em><p>за каждого следующего игрока</p></div>
       <div class="col price"><h3 class="brush">Выходные дни</h3><svg class="i" viewBox="0 0 48 30" style="stroke-width:1.4" aria-hidden="true"><use href="#four"/></svg><strong>130 BYN</strong><p>за команду из 4 человек</p><em>+15 BYN</em><p>за каждого следующего игрока</p></div>
     </div>
-    <div class="center"><p class="dare">Приходи, если осмелишься...</p><a class="glass main" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">ЗАБРОНИРОВАТЬ</a></div>
+    <div class="center"><p class="dare">Приходи, если осмелишься...</p><a class="btn" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">ЗАБРОНИРОВАТЬ</a></div>
   </div>
 </section>
 
@@ -240,67 +232,29 @@ h1{font-size:clamp(4.4rem,8vw,8rem)}
   <div class="w">
     <span class="ix">Дело № 03 / памятка</span>
     <h2>Рекомендации и запреты</h2>
-    <div class="pair">
-      <div class="sheet ok"><h3>Рекомендации перед игрой</h3><ul>
-<li><svg class="mk" aria-hidden="true"><use href="#chk"/></svg><span class="tx">Взять запасную одежду — после игры вам может захотеться переодеться.</span><svg class="ic" aria-hidden="true"><use href="#shirt"/></svg></li>
-<li><svg class="mk" aria-hidden="true"><use href="#chk"/></svg><span class="tx">Идти компанией 3–5 человек — так интереснее и веселее!</span><svg class="ic" aria-hidden="true"><use href="#team"/></svg></li>
-<li><svg class="mk" aria-hidden="true"><use href="#chk"/></svg><span class="tx">Посетить туалет перед началом игры — во время квеста покинуть игру может быть затруднительно.</span><svg class="ic" aria-hidden="true"><use href="#door"/></svg></li>
-<li><svg class="mk" aria-hidden="true"><use href="#chk"/></svg><span class="tx">Надеть удобную обувь на плоской подошве. Каблуки лучше оставить дома.</span><svg class="ic" aria-hidden="true"><use href="#shoe"/></svg></li>
-<li><svg class="mk" aria-hidden="true"><use href="#chk"/></svg><span class="tx">Минимум аксессуаров и украшений — они могут мешать во время игры.</span><svg class="ic" aria-hidden="true"><use href="#ring"/></svg></li>
-<li><svg class="mk" aria-hidden="true"><use href="#chk"/></svg><span class="tx">Отказаться от алкоголя перед посещением квеста.</span><svg class="ic" aria-hidden="true"><use href="#glassx"/></svg></li>
-<li><svg class="mk" aria-hidden="true"><use href="#chk"/></svg><span class="tx">Сделать лёгкий перекус перед игрой.</span><svg class="ic" aria-hidden="true"><use href="#food"/></svg></li>
-</ul><p class="ban">Готовьтесь правильно — игра будет ещё ярче!</p></div>
-      <div class="sheet no"><h3>Чего мы не рекомендуем и что запрещено</h3><ul>
-<li><svg class="mk" aria-hidden="true"><use href="#x"/></svg><span class="tx">Приходить в одиночку. Будет очень страшно! Высока вероятность, что вы захотите остановить игру раньше времени.</span><span class="rc"><svg class="ic" aria-hidden="true"><use href="#one"/></svg></span></li>
-<li><svg class="mk" aria-hidden="true"><use href="#x"/></svg><span class="tx">Выбивать двери ногами или применять силу к реквизиту. За повреждение имущества предусмотрен штраф.</span><span class="rc"><svg class="ic" aria-hidden="true"><use href="#bolt"/></svg></span></li>
-<li><svg class="mk" aria-hidden="true"><use href="#x"/></svg><span class="tx">Трогать актёров, бить, кусать или толкать их. За нарушение этого правила предусмотрен штраф.</span><span class="rc"><svg class="ic" aria-hidden="true"><use href="#hand"/></svg></span></li>
-<li><svg class="mk" aria-hidden="true"><use href="#x"/></svg><span class="tx">Бегать по комнатам — это опасно для вас и окружающих.</span><span class="rc"><svg class="ic" aria-hidden="true"><use href="#run"/></svg></span></li>
-<li><svg class="mk" aria-hidden="true"><use href="#x"/></svg><span class="tx">Не рекомендуем приходить беременным.</span><span class="rc"><svg class="ic" aria-hidden="true"><use href="#preg"/></svg></span></li>
-<li><svg class="mk" aria-hidden="true"><use href="#x"/></svg><span class="tx">Не рекомендуем посещать квест при заболеваниях и состояниях, которые могут привести к потере сознания.</span><span class="rc"><svg class="ic" aria-hidden="true"><use href="#pulse"/></svg></span></li>
-<li><svg class="mk" aria-hidden="true"><use href="#x"/></svg><span class="tx">Если есть ПТСР или повышенная чувствительность к сильным пугающим воздействиям — обязательно согласуйте посещение с организаторами.</span><span class="rc"><svg class="ic" aria-hidden="true"><use href="#alert"/></svg></span></li>
-<li><svg class="mk" aria-hidden="true"><use href="#x"/></svg><span class="tx">Лезть в проводку, розетки и пожарные датчики!</span><span class="rc"><svg class="ic" aria-hidden="true"><use href="#plug"/></svg></span></li>
-<li><svg class="mk" aria-hidden="true"><use href="#x"/></svg><span class="tx">Надевать белую, светлую или неудобную одежду — лучше выбрать тёмную и практичную.</span><span class="rc"><svg class="ic" aria-hidden="true"><use href="#shirt"/></svg></span></li>
-</ul><p class="stp">Соблюдайте правила и будьте в безопасности!<small>QUEST_MOZYR</small></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="s faq" id="faq">
-  <div class="w">
-    <span class="ix">Дело № 04 / вопросы</span>
-    <h2>Частые вопросы</h2>
-<details><summary>Сколько стоит игра?</summary><p>Для команды из 4 человек: 110 BYN в будни и 130 BYN в выходные. Каждый следующий игрок: +10 BYN в будни, +15 BYN в выходные.</p></details>
-<details><summary>Какой компанией приходить?</summary><p>Лучше 3–5 человек. Приходить в одиночку не рекомендуем.</p></details>
-<details><summary>Какие есть режимы?</summary><p>12+ обычный и 18+ хард.</p></details>
-<details><summary>Что надеть?</summary><p>Тёмную практичную одежду и удобную обувь на плоской подошве. Возьмите запасную одежду и оставьте минимум украшений.</p></details>
-<details><summary>Кому стоит быть осторожнее?</summary><p>Не рекомендуем приходить беременным и людям с заболеваниями или состояниями, которые могут привести к потере сознания. При ПТСР или повышенной чувствительности к сильным пугающим воздействиям обязательно согласуйте посещение с организаторами.</p></details>
+    <button class="poster" id="posterOpen" type="button" aria-label="Открыть постер правил на весь экран"><img src="rules.jpg" alt="Правила и рекомендации перед игрой — Тайна Припяти" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async"></button>
+    <p class="cap">Нажмите на постер, чтобы открыть его на весь экран</p>
   </div>
 </section>
 
 <section class="s" id="contacts">
   <div class="w">
-    <span class="ix">Дело № 05 / связь</span>
+    <span class="ix">Дело № 04 / связь</span>
     <h2>Соберите команду и назначьте дату</h2>
     <p>Напишите в Instagram или позвоните.</p>
-    <p class="reply">Отвечаем в течение 15 минут</p>
     <div class="row">
-      <a class="glass main" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">Instagram @quest_mozyr</a>
-      <a class="glass" href="tel:+375259044444">Позвонить: +375 (25) 904-44-44</a>
+      <a class="btn" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">Instagram @quest_mozyr</a>
+      <a class="btn" href="tel:+375259044444">Позвонить: +375 (25) 904-44-44</a>
     </div>
   </div>
 </section>
 </main>
 <footer>
   <span>Тайна Припяти · Quest Mozyr · Мозырь</span>
-  <button class="glass" id="polOpen">Политика конфиденциальности</button>
 </footer>
-<dialog id="pol" aria-labelledby="polT">
-  <h3 id="polT">Политика конфиденциальности</h3>
-  <p>На этом сайте нет форм сбора данных, а его код не использует cookie и счётчики аналитики.</p>
-  <p>Если вы пишете нам в Instagram или звоните, мы получаем ваше имя или имя профиля, номер телефона и содержание обращения. Используем их только для ответа и бронирования игры.</p>
-  <p>Instagram обрабатывает данные по собственным правилам.</p>
-  <p>Чтобы уточнить или удалить свои данные, позвоните: +375 (25) 904-44-44.</p>
-  <button class="glass" id="polClose">Закрыть</button>
+<dialog id="lb" aria-label="Постер с правилами">
+  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt="Правила и рекомендации перед игрой — Тайна Припяти"></div>
+  <button class="lb-x" id="lbX" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </dialog>
 
 <script>
@@ -308,7 +262,26 @@ h1{font-size:clamp(4.4rem,8vw,8rem)}
 const $=s=>document.querySelector(s),hd=$('#hd'),menu=$('#menu');
 const scroll=()=>hd.classList.toggle('on',scrollY>24);
 addEventListener('scroll',scroll,{passive:true});scroll();
-const setMenu=o=>{hd.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Закрыть':'Меню'};
+
+/* Вуаль поверх фонового фото: 0 на первом экране -> 0.76 при прокрутке */
+const dim=$('#dim'),MAXD=.76,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0,tgt=0,raf=0;
+const tick=()=>{
+  raf=0;
+  const d=tgt-cur;
+  if(still||Math.abs(d)<.002)cur=tgt;else cur+=d*.14;
+  dim.style.opacity=cur.toFixed(3);
+  if(cur!==tgt)raf=requestAnimationFrame(tick);
+};
+const upd=()=>{
+  const p=Math.min(Math.max(scrollY/Math.max(innerHeight,1),0),1);
+  tgt=MAXD*p*p*(3-2*p);
+  if(!raf)raf=requestAnimationFrame(tick);
+};
+addEventListener('scroll',upd,{passive:true});
+addEventListener('resize',upd);
+upd();
+const setMenu=o=>{hd.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню')};
 menu.onclick=()=>setMenu(!hd.classList.contains('open'));
 $('#nav').onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
@@ -318,13 +291,22 @@ modes.forEach(b=>b.onclick=()=>{
   modes.forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('#modes').dataset.m=b.dataset.m;
 });
-const go=e=>{const b=e.target.closest&&e.target.closest('.glass');if(!b)return;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')};
-addEventListener('pointerdown',go,{passive:true});
-addEventListener('animationend',e=>e.target.classList&&e.target.classList.remove('go'));
-const pol=$('#pol');
-$('#polOpen').onclick=()=>pol.showModal();
-$('#polClose').onclick=()=>pol.close();
-pol.onclick=e=>{if(e.target===pol){const r=pol.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pol.close()}};
+document.addEventListener('touchstart',()=>{},{passive:true});
+/* Лайтбокс постера: тап по картинке — приблизить / вернуть */
+const lb=$('#lb'),lbImg=$('#lbImg'),lbS=$('#lbScroll'),pImg=$('#posterOpen img');
+$('#posterOpen').onclick=()=>{
+  lbImg.src=pImg.currentSrc||pImg.src;
+  lbS.classList.remove('z');
+  document.body.classList.add('lbo');
+  lb.showModal();
+  lbS.scrollTo(0,0);
+};
+lbImg.onclick=()=>{
+  lbS.classList.toggle('z');
+  if(lbS.classList.contains('z'))lbS.scrollLeft=(lbS.scrollWidth-lbS.clientWidth)/2;
+};
+$('#lbX').onclick=()=>lb.close();
+lb.addEventListener('close',()=>document.body.classList.remove('lbo'));
 
 if('IntersectionObserver'in window){
   document.documentElement.classList.add('js');
