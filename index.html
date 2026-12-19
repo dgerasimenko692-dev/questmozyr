@@ -190,36 +190,6 @@ h1::after{background-position:center top}
 .price em{display:block;font:700 2rem var(--cond);font-style:normal;color:var(--red);margin-top:18px;padding-top:14px;border-top:1px solid #ffffff1c}
 .dare{font:italic 1.25rem Georgia,serif;margin:34px 0 18px;color:var(--red);text-shadow:0 0 18px rgba(220,38,38,.3),0 1px 0 #000}
 
-/* Мини-калькулятор */
-.calc{scroll-margin-top:80px;position:relative;max-width:640px;margin:14px auto 0;padding:14px;text-align:left;background:var(--plate);box-shadow:var(--plate-sh);border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--edge);border-radius:var(--r-panel);transition:border-color .6s}
-.calc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;font:12px/1.2 var(--mono);color:var(--grime)}
-.calc-m{color:#dedcd7;text-align:right}
-.calc-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cs{min-width:0}
-.cs-l{display:block;margin-bottom:5px;font:600 11px/1 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.04em;color:var(--grime)}
-.cs-b{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:15px}
-.cs-b button{min-width:0;min-height:40px;padding:0 2px;font:600 clamp(10.5px,3.1vw,12.5px)/1.1 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap;color:#b4b1ab;background:transparent;border:1px solid transparent;border-radius:var(--r-ui);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;transition:transform .3s var(--spring),background .25s,border-color .25s,color .25s,box-shadow .25s}
-.cs-b button[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,rgba(153,27,27,.8),rgba(88,12,12,.9));border-color:rgba(248,113,113,.35);box-shadow:0 0 14px rgba(185,28,28,.3)}
-.cs-b button:active{transform:scale(.95)}
-.cs-c{margin-top:8px}
-.cs-c input{display:block;width:100%;box-sizing:border-box;min-height:46px;margin:0;padding:0 14px;font:600 16px/1 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:15px;outline:0;-webkit-appearance:none;appearance:none;transition:border-color .25s,box-shadow .25s,background .25s}
-.cs-c input::placeholder{color:#7d7a74;font-weight:500}
-.cs-c input:focus,.cs-c input.on{border-color:rgba(248,113,113,.35);box-shadow:0 0 14px rgba(185,28,28,.3)}
-.cs-c input.on{background:linear-gradient(180deg,rgba(153,27,27,.55),rgba(88,12,12,.7))}
-.calc-bot{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
-.calc-sum{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.calc-sum span{font:12px var(--mono);color:var(--grime)}
-.calc-sum strong{display:inline-block;font:700 clamp(2.4rem,11vw,3.1rem)/1 var(--cond);color:var(--red);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(185,28,28,.45)}
-.calc-sum strong.pop{animation:pop .35s var(--spring)}
-@keyframes pop{from{transform:scale(.88)}to{transform:none}}
-.calc .btn{width:100%;min-height:50px;padding:12px 16px;font-size:1.1rem;letter-spacing:.04em}
-@media(min-width:560px){
-.calc{padding:16px 18px}
-.calc-bot{flex-direction:row;align-items:center;justify-content:space-between;gap:18px}
-.calc-sum{flex-direction:column;align-items:flex-start;gap:2px;flex:none}
-.calc .btn{width:auto;flex:1;max-width:290px}
-}
-
 /* Рекомендации и запреты: две колонки */
 .tips{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:860px}
 .tip{display:flex;flex-direction:column;padding:14px 10px;border-radius:var(--r-card);border:1px solid;font-size:12px;line-height:1.3}
@@ -294,8 +264,6 @@ html.pg-open body{position:fixed;left:0;right:0;width:100%}
 @media(min-width:700px){.pg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 
 /* Уведомление о копировании (сверху, под шапкой) */
-.toast{position:fixed;z-index:40;left:50%;top:calc(env(safe-area-inset-top) + 76px);max-width:calc(100% - 32px);padding:12px 18px;font:13px/1.35 var(--mono);text-align:center;color:#ecebe6;background:rgba(20,20,21,.96);border:1px solid rgba(248,113,113,.35);border-radius:var(--r-ui);box-shadow:0 8px 28px -8px rgba(0,0,0,.8),0 0 16px rgba(185,28,28,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-10px);transition:opacity .3s ease,transform .35s var(--spring),visibility 0s linear .35s}
-.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s ease,transform .35s var(--spring)}
 /* Шрифты заголовков */
 h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter-spacing:.02em;line-height:1.05;overflow-wrap:break-word}
 .game h2,#rules h2,.game .brush{font-family:'ColdNight',var(--cond);font-weight:400;font-synthesis:none;color:#991b1b;text-shadow:0 2px 10px rgba(0,0,0,.85)}
@@ -312,7 +280,7 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
   <div class="bar">
     <a class="logo" href="#top">Тайна Припяти<small>Quest Mozyr</small></a>
     <div class="hr">
-      <a class="hbook" href="#calculator">ЗАБРОНИРОВАТЬ</a>
+      <a class="hbook" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">ЗАБРОНИРОВАТЬ</a>
       <button class="burger" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -330,7 +298,7 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
     <h1>ТАЙНА<br>ПРИПЯТИ</h1>
     <p class="sub"><svg class="rad" aria-hidden="true"><use href="#rad"/></svg>Quest Mozyr</p>
     <p class="slogan">«Квест, от которого бегут даже смелые...»</p>
-    <a class="btn" href="#calculator">ЗАБРОНИРОВАТЬ</a>
+    <a class="btn" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">ЗАБРОНИРОВАТЬ</a>
     </div>
   </div>
 </section>
@@ -356,34 +324,6 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
     <div class="cols" id="prices" style="scroll-margin-top:80px">
       <div class="col price rv"><h3 class="brush">Будние дни</h3><svg class="i" viewBox="0 0 48 30" style="stroke-width:1.4" aria-hidden="true"><use href="#four"/></svg><strong>110 BYN</strong><p>за команду из 4 человек</p><em>+10 BYN</em><p>за каждого следующего игрока</p></div>
       <div class="col price rv"><h3 class="brush">Выходные дни</h3><svg class="i" viewBox="0 0 48 30" style="stroke-width:1.4" aria-hidden="true"><use href="#four"/></svg><strong>130 BYN</strong><p>за команду из 4 человек</p><em>+15 BYN</em><p>за каждого следующего игрока</p></div>
-    </div>
-
-    <div class="calc rv" id="calculator">
-      <div class="calc-top"><span>Смета</span><span class="calc-m" id="cMode">Режим: 12+ Обычный</span></div>
-      <div class="calc-sw">
-        <div class="cs" role="group" aria-label="День">
-          <span class="cs-l">День</span>
-          <div class="cs-b">
-            <button type="button" data-k="d" data-v="w" aria-pressed="true">Будни</button>
-            <button type="button" data-k="d" data-v="e" aria-pressed="false">Выходные</button>
-          </div>
-        </div>
-        <div class="cs" role="group" aria-label="Команда">
-          <span class="cs-l">Команда</span>
-          <div class="cs-b">
-            <button type="button" data-k="t" data-v="4" aria-pressed="true">4 чел.</button>
-            <button type="button" data-k="t" data-v="5" aria-pressed="false">5 чел.</button>
-          </div>
-        </div>
-      </div>
-      <div class="cs cs-c">
-        <label class="cs-l" for="cCustom">Своё количество</label>
-        <input id="cCustom" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Введите число человек">
-      </div>
-      <div class="calc-bot">
-        <div class="calc-sum"><span>Итого</span><strong id="cTotal" aria-live="polite">110 BYN</strong></div>
-        <a class="btn" id="cCopy" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">ЗАБРОНИРОВАТЬ</a>
-      </div>
     </div>
 
     <div class="center rv"><p class="dare">Приходи, если осмелишься...</p><a class="btn" href="https://www.instagram.com/quest_mozyr/" target="_blank" rel="noopener">ЗАБРОНИРОВАТЬ</a></div>
@@ -444,7 +384,6 @@ h2{font-family:'TrueLies',var(--cond);font-weight:400;font-synthesis:none;letter
     <div class="pg-grid" data-p="locations"><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div></div>
   </div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (()=>{
@@ -479,81 +418,12 @@ $('#scrim').onclick=()=>setMenu(false);
 addEventListener('resize',()=>{if(innerWidth>1099)setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
-/* Мини-калькулятор */
-const BASE={w:110,e:130},STEP={w:10,e:15};
-const MODE={'12':'12+ Обычный','18':'18+ Хард'};
-const DAY={w:'Будни',e:'Выходные'};
-const st={d:'w',t:'4',c:0};
-const custom=$('#cCustom');
-const sec=$('#modes'),cMode=$('#cMode'),cTotal=$('#cTotal'),cCopy=$('#cCopy');
-const OK='Текст скопирован — вставьте в директ',FAIL='Не удалось скопировать — напишите нам в директ';
-let lastTotal=null,tt=0;
-const count=()=>st.c||+st.t;
-const price=()=>BASE[st.d]+Math.max(0,count()-4)*STEP[st.d];
-const msg=()=>`Привет! Хотим забронировать квест «Тайна Припяти»: ${DAY[st.d]}, режим ${MODE[sec.dataset.m]}, ${count()} чел. (${price()} BYN).`;
-const render=()=>{
-  document.querySelectorAll('.cs-b button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==='t'?(!st.c&&st.t===b.dataset.v):st[b.dataset.k]===b.dataset.v));
-  custom.classList.toggle('on',!!st.c);
-  cMode.textContent='Режим: '+MODE[sec.dataset.m];
-  const p=price();
-  cTotal.textContent=p+' BYN';
-  if(lastTotal!==null&&lastTotal!==p){cTotal.classList.remove('pop');void cTotal.offsetWidth;cTotal.classList.add('pop')}
-  lastTotal=p;
-};
-document.querySelectorAll('.cs-b button').forEach(b=>b.addEventListener('click',()=>{
-  st[b.dataset.k]=b.dataset.v;
-  if(b.dataset.k==='t'){st.c=0;custom.value=''}
-  render();
-}));
-custom.addEventListener('input',()=>{
-  const v=custom.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,2);
-  if(custom.value!==v)custom.value=v;
-  st.c=+v||0;
-  render();
-});
-
-/* Режимы 12+ / 18+ (подхватываются калькулятором) */
+/* Режимы 12+ / 18+ */
+const sec=$('#modes');
 const modes=document.querySelectorAll('.sw button');
 modes.forEach(b=>b.addEventListener('click',()=>{
   modes.forEach(x=>x.setAttribute('aria-pressed',x===b));
   sec.dataset.m=b.dataset.m;
-  render();
-}));
-
-/* Копирование: Clipboard API + запасной вариант для iOS Safari */
-const legacyCopy=t=>{
-  try{
-    const a=document.createElement('textarea');
-    a.value=t;a.setAttribute('readonly','');
-    a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
-    document.body.appendChild(a);
-    a.focus();a.select();a.setSelectionRange(0,t.length);
-    const ok=document.execCommand('copy');
-    a.remove();
-    return ok;
-  }catch(_){return false}
-};
-const copyText=t=>{
-  if(navigator.clipboard&&window.isSecureContext){
-    return navigator.clipboard.writeText(t).then(()=>true,()=>legacyCopy(t));
-  }
-  return Promise.resolve(legacyCopy(t));
-};
-/* Один тап: копируем заявку, показываем уведомление и открываем Instagram (ссылка открывается сама) */
-const toast=$('#toast');
-const flash=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)};
-cCopy.addEventListener('click',()=>{
-  const t=msg();
-  if(legacyCopy(t)){flash(OK);return}
-  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>flash(OK),()=>flash(FAIL));
-  else flash(FAIL);
-});
-render();
-
-/* Кнопки «ЗАБРОНИРОВАТЬ» в шапке и на первом экране — плавный скролл к калькулятору */
-document.querySelectorAll('a[href="#calculator"]').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault();
-  $('#calculator').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
 }));
 
 /* Искусственные вторые страницы: «Фото персонала» и «Фото локаций» */
